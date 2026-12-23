@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Street Rider 3D — Multiplayer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <div class="brand">STREET <b>RIDER 3D</b><small>ONLINE RACE</small></div>
+    <div class="stats">
+      <div><small>SPEED</small><strong id="speed">0</strong><small>KM/H</small></div>
+      <div><small>POSITION</small><strong id="position">—</strong></div>
+      <div><small>PLAYERS</small><strong id="players">1</strong></div>
+    </div>
+    <div class="connection" id="connection">OFFLINE DEMO</div>
+  </div>
+
+  <div id="menu" class="panel">
+    <div class="panel-inner">
+      <p class="kicker">MULTIPLAYER MOTORSPORT</p>
+      <h1>OWN THE<br><span>ROAD.</span></h1>
+      <p class="description">Race other riders on a 3D circuit. Join the same room to ride together.</p>
+      <label for="playerName">RIDER NAME</label>
+      <input id="playerName" maxlength="16" value="Rider" autocomplete="nickname">
+      <label for="roomName">RACE ROOM</label>
+      <input id="roomName" maxlength="24" value="PUNE-RACE" autocomplete="off">
+      <button id="joinBtn">JOIN MULTIPLAYER</button>
+      <button id="demoBtn" class="secondary">PLAY SOLO DEMO</button>
+      <p id="menuMessage" class="message">Set your server URL in game.js before deploying online multiplayer.</p>
+    </div>
+  </div>
+
+  <div id="raceInfo" class="race-info hidden">
+    <span id="roomLabel">ROOM: —</span>
+    <span id="countdown">RACE IN PROGRESS</span>
+  </div>
+
+  <div id="leaderboard" class="leaderboard">
+    <h3>RACE GRID</h3>
+    <ol id="leaderList"><li>Waiting for riders…</li></ol>
+  </div>
+
+  <div id="controls">
+    <button id="left" aria-label="Steer left">◀</button>
+    <div class="control-hint">W / ↑ ACCELERATE<br>A D / ← → STEER<br>S / ↓ BRAKE</div>
+    <button id="right" aria-label="Steer right">▶</button>
+  </div>
+  <div id="touchGas"><button id="gas">ACCELERATE</button><button id="brake">BRAKE</button></div>
+  <div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.5/dist/socket.io.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
